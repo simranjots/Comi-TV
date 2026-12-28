@@ -135,12 +135,14 @@ function findNextInDirection(
   }
 
   const pickNearestByX = (targetRow: CandidateBox[], sourceCenterX: number): HTMLElement => {
-    let best = targetRow[0];
+    const primary = targetRow.filter((b) => !b.isUtility);
+    const pool = primary.length > 0 ? primary : targetRow;
+    let best = pool[0];
     let bestDist = Math.abs(best.centerX - sourceCenterX);
-    for (let i = 1; i < targetRow.length; i += 1) {
-      const dist = Math.abs(targetRow[i].centerX - sourceCenterX);
+    for (let i = 1; i < pool.length; i += 1) {
+      const dist = Math.abs(pool[i].centerX - sourceCenterX);
       if (dist < bestDist) {
-        best = targetRow[i];
+        best = pool[i];
         bestDist = dist;
       }
     }
@@ -349,6 +351,12 @@ export function useTvNavigation({
 
       const dir = dirMap[e.key];
       if (dir) {
+        if (
+          (dir === 'left' || dir === 'right') &&
+          target?.getAttribute('role') === 'slider'
+        ) {
+          return;
+        }
         e.preventDefault();
         if (e.repeat) {
           const now = Date.now();

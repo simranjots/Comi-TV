@@ -5,6 +5,15 @@ export interface MediaItem {
   title: string;
   url: string;
   image: string;
+  banner?: string;
+  logoUrl?: string;
+  synopsis?: string;
+  genres?: string[];
+  year?: number;
+  rating?: number;
+  status?: string;
+  subCount?: number;
+  dubCount?: number;
   kind: MediaKind;
   channel?: string;
   channelSlug?: string;
@@ -23,7 +32,7 @@ export interface ChannelSummary {
 }
 
 export interface SourceHealth {
-  id: 'apnetv' | 'movieapne' | 'watchapne';
+  id: 'miruro' | 'animepahe' | 'anivault' | 'reanime' | 'apnetv' | 'movieapne' | 'watchapne';
   name: string;
   domain: string;
   status: 'ok' | 'blocked' | 'error';
@@ -36,6 +45,7 @@ export interface SourceHealth {
 
 export interface CatalogResponse {
   featured: MediaItem | null;
+  spotlightItems?: MediaItem[];
   trending: MediaItem[];
   trendingTv: MediaItem[];
   trendingMovies: MediaItem[];
@@ -45,6 +55,7 @@ export interface CatalogResponse {
   latestEpisodes: MediaItem[];
   movies: MediaItem[];
   webSeries: MediaItem[];
+  genres?: string[];
   sources: SourceHealth[];
   totalBlockedAds: number;
 }
@@ -65,8 +76,17 @@ export interface EpisodeEntry {
   title: string;
   dateLabel: string;
   episodeName?: string;
+  description?: string;
   image?: string;
+  durationSeconds?: number;
+  filler?: boolean;
   url: string;
+}
+
+export interface SeasonGroup {
+  label: string;
+  url?: string;
+  episodes?: EpisodeEntry[];
 }
 
 export interface MediaDetailResponse {
@@ -78,6 +98,7 @@ export interface MediaDetailResponse {
   synopsis?: string;
   episodeCount?: string;
   episodes: EpisodeEntry[];
+  seasons?: SeasonGroup[];
   related: MediaItem[];
   blockedAdsCount: number;
 }
@@ -85,6 +106,19 @@ export interface MediaDetailResponse {
 export interface PlayMirror {
   index: number;
   label: string;
+}
+
+export interface SubtitleTrack {
+  language: string;
+  label: string;
+  url: string;
+  isDefault?: boolean;
+}
+
+export interface SkipTimeRange {
+  kind: 'intro' | 'outro';
+  start: number;
+  end: number;
 }
 
 export interface PlayResolveResponse {
@@ -97,6 +131,13 @@ export interface PlayResolveResponse {
   activeMirrorIndex: number;
   mirrors: PlayMirror[];
   blockedAdsCount: number;
+  audio?: 'sub' | 'dub';
+  availableAudio?: Array<'sub' | 'dub'>;
+  subtitles?: SubtitleTrack[];
+  skipTimes?: SkipTimeRange[];
+  episodes?: EpisodeEntry[];
+  nextEpisode?: EpisodeEntry | null;
+  showUrl?: string;
 }
 
 export interface DiagnosticEntry {
